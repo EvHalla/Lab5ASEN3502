@@ -1,3 +1,5 @@
+task2_2;
+
 %a
 win = nist_vtec.t_hr >= 14 & nist_vtec.t_hr <= 18;
 [coef, r2] = linreg(nist_vtec.t_hr(win), nist_vtec.vtec(win));
