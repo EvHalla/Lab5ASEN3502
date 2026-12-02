@@ -32,4 +32,4 @@ fprintf('Epoch %.2f hr, %d sats\n', t, length(P));
 fprintf('Start guess error (ENU): %.1f %.1f %.1f m, 3D = %.1f m\n', start_err, norm(start_err));
 fprintf('ENU error: %.3f %.3f %.3f m, 3D = %.3f m\n', err, norm(err));
 fprintf('b = %.3f m\n', theta(4));
-fprintf('%d iterations, %d function evals, %.3f s\n', output.iterations, output.funcCount, elapsed);nhjhh
+fprintf('%d iterations, %d function evals, %.3f s\n', output.iterations, output.funcCount, elapsed);
