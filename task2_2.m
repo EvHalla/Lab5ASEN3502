@@ -6,7 +6,7 @@ E = enu_matrix(NIST.lat, NIST.lon);
 
 opts = optimset('TolX', 1e-3, 'TolFun', 1e-8, 'MaxFunEvals', 5000, 'MaxIter', 2000);
 
-% Find  epoch closest to 16 hours
+%find epoch
 times = unique(obs.t_hr);
 [~, i] = min(abs(times - 16));
 t = times(i);
