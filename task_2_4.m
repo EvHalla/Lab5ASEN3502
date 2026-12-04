@@ -17,8 +17,8 @@ opts = optimset('TolX', 1e-3, ...
     'MaxIter', 2000);
 
 % Initial position and clock offset guess
-p0 = lla2ecef_simple(40, -105, 2);
-theta0 = [p0; 0];
+p0 = lla2ecef_simple(40, -105, 0);
+theta0 = [p0; 30];
 
 % All available epochs
 times = unique(obs.t_hr);
@@ -206,3 +206,40 @@ disp(Outside_table);
 if flag_no_out ~= 1 || flag_tec_out ~= 1
     warning('An outside-window optimization did not converge.');
 end
+
+%% Verify consistency with Sections 2.2 and 2.3
+
+[~, k16] = min(abs(times_win - 16));
+
+fprintf('\nVerification at %.2f UTC:\n', times_win(k16));
+
+fprintf('No correction ENU: %.3f %.3f %.3f m\n', ...
+    err_no(:,k16));
+
+fprintf('TEC corrected ENU: %.3f %.3f %.3f m\n', ...
+    err_tec(:,k16));
+
+fprintf('No correction 3D: %.3f m\n', ...
+    norm(err_no(:,k16)));
+
+fprintf('TEC corrected 3D: %.3f m\n', ...
+    norm(err_tec(:,k16)));
+
+%% Identify failed optimizations
+
+disp('Failed uncorrected epochs (UTC):');
+disp(times_win(flag_no ~= 1));
+
+disp('Failed corrected epochs (UTC):');
+disp(times_win(flag_tec ~= 1));
+
+%% Identify largest position errors
+
+[max_no, k_no] = max(vecnorm(err_no));
+[max_tec, k_tec] = max(vecnorm(err_tec));
+
+fprintf('\nLargest uncorrected error: %.3f m at %.3f UTC\n', ...
+    max_no, times_win(k_no));
+
+fprintf('Largest corrected error: %.3f m at %.3f UTC\n', ...
+    max_tec, times_win(k_tec));

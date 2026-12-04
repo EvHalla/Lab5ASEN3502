@@ -1,3 +1,5 @@
+clc; clear; close all;
+
 task2_2;
 
 %a
