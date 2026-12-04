@@ -15,7 +15,7 @@ idx = obs.t_hr == t;
 sats = [obs.SatX(idx), obs.SatY(idx), obs.SatZ(idx)];
 P = obs.C1C_corr(idx);
 
-p0 = lla2ecef_simple(40, -105, 0);
+p0 = lla2ecef_simple(40, -105, 2);
 theta0 = [p0; 0];
 
 start_err = E * (p0 - p_true);
